@@ -37,6 +37,7 @@ DEFAULT_BINDINGS = (
     ('Mod+Shift+W', 'keystone', 'hub'),
     ('Mod+Shift+T', 'keystone', 'tools'),
     ('Alt+Shift+L', 'lock', 'open'),
+    ('Super+F1', 'visualizer', 'panel'),
 )
 
 

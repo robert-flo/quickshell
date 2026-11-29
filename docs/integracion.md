@@ -195,9 +195,11 @@ Right now `WallpaperFxStage.qml` wraps `DesktopWallpaper.qml`'s `WallpaperTransi
 Once merged into `robert-flo/quickshell@personal`:
 1. In `rf-dotfiles`, add Niri keybinds in `binds.kdl`:
    ```kdl
-   Mod+Alt+V { spawn "qs" "-c" "clavis" "ipc" "call" "visualizer" "panel"; }
-   Mod+Shift+V { spawn "qs" "-c" "clavis" "ipc" "call" "visualizer" "toggle"; }
+   Super+F1 repeat=false {
+       spawn "qs" "-c" "clavis" "ipc" "call" "visualizer" "panel";
+   };
    ```
+   *(Already registered in `scripts/system/niri_config.py` `DEFAULT_BINDINGS` on this branch.)*
 2. Update Clavis installation package / build so `/etc/xdg/quickshell/clavis` includes the new module and compiled `.qsb` shaders.
 
 ---
