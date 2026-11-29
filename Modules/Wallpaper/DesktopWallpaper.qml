@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Wayland
 import qs.Common
+import qs.Modules.MusicVisualizer
 import qs.Services
 
 Variants {
@@ -69,40 +70,45 @@ Variants {
                 value: Qt.size(renderer.imagePixelWidth, renderer.imagePixelHeight)
             }
 
-            WallpaperTransitionSurface {
-                id: renderer
+            WallpaperFxStage {
+                anchors.fill: parent
+                on: root.visible
 
-                x: previewSource !== "" ? 0 : root.scene && !root.scene.panoramaSelected
-                                          ? root.scene.animatedOffsetX : 0
-                y: previewSource !== "" ? 0 : root.scene ? root.scene.animatedOffsetY : 0
-                width: previewSource !== "" ? root.width : root.scene && root.scene.panoramaSelected
-                                              ? Math.max(1, root.width) : root.scene ? Math.max(1,
-                                                                                                root.scene.canvasWidth) :
-                                                                                       Math.max(1, root.width)
-                height: previewSource !== "" ? root.height : root.scene && root.scene.panoramaSelected
-                                               ? Math.max(1, root.height) : root.scene ? Math.max(1,
-                                                                                                  root.scene.canvasHeight) :
-                                                                                         Math.max(1,
-                                                                                                  root.height)
-                previewSource: WallpaperPaletteSession.previewForScreen("desktop", root.screenKey)
-                sourcePath: root.scene ? root.scene.sourcePath : ""
-                imageFillMode: root.scene ? root.scene.fillMode : Image.PreserveAspectCrop
-                shaderFillMode: root.scene ? WallpaperService.shaderFillMode(root.scene.fillModeName) : 2
-                panoramaEnabled: root.scene ? root.scene.panoramaSelected && !root.scene.sourceIsColor : false
-                horizontalProgress: root.scene ? root.scene.panoramaHorizontalProgress : 0.5
-                sharedTransform: root.scene
-                transitionType: PersonalizationConfig.wallpaperTransitionType
-                includedTransitions: PersonalizationConfig.includedTransitions
-                transitionDurationMs: PersonalizationConfig.transitionDurationMs
-                transitionEasingMode: PersonalizationConfig.transitionEasingMode
-                transitionBezierCurve: PersonalizationConfig.transitionBezierCurve
-                transitionsEnabled: AwwwWallpaperService.quickshellContentVisible &&
-                                    !MpvpaperWallpaperService.active
-                textureWidth: Math.min(Math.max(1, Math.round(root.width)), 8192)
-                textureHeight: Math.min(Math.max(1, Math.round(root.height)), 8192)
+                WallpaperTransitionSurface {
+                    id: renderer
 
-                onLoadFailed: (source, message) => {
-                    WallpaperService.reportDesktopError(modelData.name, message);
+                    x: previewSource !== "" ? 0 : root.scene && !root.scene.panoramaSelected
+                                              ? root.scene.animatedOffsetX : 0
+                    y: previewSource !== "" ? 0 : root.scene ? root.scene.animatedOffsetY : 0
+                    width: previewSource !== "" ? root.width : root.scene && root.scene.panoramaSelected
+                                                  ? Math.max(1, root.width) : root.scene ? Math.max(1,
+                                                                                                    root.scene.canvasWidth) :
+                                                                                           Math.max(1, root.width)
+                    height: previewSource !== "" ? root.height : root.scene && root.scene.panoramaSelected
+                                                   ? Math.max(1, root.height) : root.scene ? Math.max(1,
+                                                                                                      root.scene.canvasHeight) :
+                                                                                             Math.max(1,
+                                                                                                      root.height)
+                    previewSource: WallpaperPaletteSession.previewForScreen("desktop", root.screenKey)
+                    sourcePath: root.scene ? root.scene.sourcePath : ""
+                    imageFillMode: root.scene ? root.scene.fillMode : Image.PreserveAspectCrop
+                    shaderFillMode: root.scene ? WallpaperService.shaderFillMode(root.scene.fillModeName) : 2
+                    panoramaEnabled: root.scene ? root.scene.panoramaSelected && !root.scene.sourceIsColor : false
+                    horizontalProgress: root.scene ? root.scene.panoramaHorizontalProgress : 0.5
+                    sharedTransform: root.scene
+                    transitionType: PersonalizationConfig.wallpaperTransitionType
+                    includedTransitions: PersonalizationConfig.includedTransitions
+                    transitionDurationMs: PersonalizationConfig.transitionDurationMs
+                    transitionEasingMode: PersonalizationConfig.transitionEasingMode
+                    transitionBezierCurve: PersonalizationConfig.transitionBezierCurve
+                    transitionsEnabled: AwwwWallpaperService.quickshellContentVisible &&
+                                        !MpvpaperWallpaperService.active
+                    textureWidth: Math.min(Math.max(1, Math.round(root.width)), 8192)
+                    textureHeight: Math.min(Math.max(1, Math.round(root.height)), 8192)
+
+                    onLoadFailed: (source, message) => {
+                        WallpaperService.reportDesktopError(modelData.name, message);
+                    }
                 }
             }
 

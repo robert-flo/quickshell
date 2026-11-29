@@ -10,6 +10,7 @@ import qs.Modules.HotCorners
 import qs.Modules.Keystone
 import qs.Modules.Launcher
 import qs.Modules.Lock
+import qs.Modules.MusicVisualizer
 import qs.Modules.PowerMenu
 import qs.Modules.RegionSelector
 import qs.Modules.Sidebars
@@ -101,6 +102,8 @@ Item {
     // Desktop cards are an independent bottom-layer subsystem.  It remains
     // loaded when the awww backend hides Clavis' wallpaper renderer.
     DesktopCardHost {}
+
+    MusicVisualizerHost {}
 
     LazyLoader {
         id: controlCenterLoader
