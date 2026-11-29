@@ -145,6 +145,25 @@ All shaders are compiled via `qsb --qt6`. Property names in QML `ShaderEffect` M
 
 ---
 
+## 5.5 Pre-Merge Gate to `personal` (Why Not Merged Yet & Mandatory Checks)
+
+Do **not** merge `feat/music-visualizer` into `personal` as-is. Resolve these 3 blockers first (important because `personal` propagates to `niri-test` and fresh workstation deployments):
+
+1. **Idle CPU / PipeWire Capture (`triggerMode` default):**
+   - The prototype defaults to `enabled: true` + `triggerMode: "always"`, keeping `cava`, `nation-fft.py`, and `pw-record` running continuously even with no audio playing.
+   - **Requirement before merge:** Switch the default `triggerMode` to `"mpris"` (0% CPU when idle; only spawns/captures during playback) — or complete Phase 2 C++ `AudioCollector` ref-counting so capture stops completely when idle.
+2. **Temporary `python-numpy` Dependency:**
+   - `nation-fft.py` and `spectrum.py` currently require `python-numpy` (not yet listed in `rf-dotfiles/.chezmoidata/packages.json`).
+   - **Requirement before merge:** Either eliminate Python/`numpy` via the Phase 2 native C++ port in `core/`, or explicitly declare `python-numpy` in `rf-dotfiles` `packages.json` if shipping the Python analyzer temporarily.
+3. **`AGENTS.md` & CI Compliance:**
+   - Prototype QML files have not yet run through `scripts/dev/format-qml.sh`, `scripts/dev/check.sh` (`qmllint`), English `qsTr()` + `i18n/*.ts` migration (Phase 1), or removal of `Process {}` from presentation QML components (Phase 2).
+   - **Requirement before merge:** Pass `scripts/dev/check.sh` cleanly (`--native` if `core/` was touched).
+
+> **Minimal Fast-Track Merge Alternative (only if user explicitly requests merging before Phase 2):**
+> Change default `triggerMode` to `"mpris"`, run `scripts/dev/format-qml.sh` + `scripts/dev/check.sh`, migrate UI strings to `qsTr()`, and add `python-numpy` to `rf-dotfiles` `packages.json`.
+
+---
+
 ## 6. Production Hardening Roadmap (Execute by Phase)
 
 Each phase is self-contained and should leave `feat/music-visualizer` clean, formatted, and passing `scripts/dev/check.sh`.
