@@ -204,14 +204,41 @@ Once merged into `robert-flo/quickshell@personal`:
 
 ---
 
-## 7. Extra Inspiration Available in `alexsh-coder/quickshell-dots` (Commit `8c5ac5c8`)
+## 7. Extra Cherry-Pick Catalog from `alexsh-coder/quickshell-dots` (Commit `8c5ac5c88f210677825784869ad3a8a7433c2b35`)
 
-If the user later wants to cherry-pick additional music/desktop effects from the same reference repo, inspect these files from `https://github.com/alexsh-coder/quickshell-dots`:
-- `.config/quickshell/modules/bar/Visualizer.qml` — 12-bar mini waveform in the top bar (click play/pause, right-click open FX, wheel adjust intensity).
-- `.config/quickshell/modules/desk/LyricsWidget.qml` — Floating desktop karaoke lyrics with per-word glow sweep.
-- `.config/quickshell/modules/musicfx/VideoFx.qml` + `shaders/mpv-fx.glsl` — Real-time beat-reactive GLSL effects inside `mpvpaper`.
-- `.config/quickshell/modules/cursorfx/CursorKick.qml` — Subtle cursor halo pulsing on kicks.
-- `.config/quickshell/modules/desk/DeskEditor.qml` — Visual drag/resize layout editor for desktop widgets.
+Beyond the core Music Visualizer + Wallpaper FX already ported on this branch, the same upstream reference repo (`https://github.com/alexsh-coder/quickshell-dots`) contains additional standalone features worth cherry-picking into Clavis + Niri or `rf-dotfiles`:
+
+### 7.1 Fully Portable to Clavis + Niri (No Hyprland Dependency)
+
+1. **28 GLSL Wallpaper Transitions** — `.config/quickshell/shaders/wallswap.frag` (869 lines) + `.config/quickshell/modules/wallpaper/TransitionEffect.qml`
+   - Clavis currently ships ~7 wallpaper transitions; this single shader provides **28** (`black hole`, `kaleidoscope`, `page curl`, `watercolor`, `honeycomb`, `tear`, `burn`, `sakura petals`, `speed lines`, `flip tiles`, `RGB split`, `swirl`, `ripple`, `datamosh`, `pixel sort`, `CRT`, `glitch`, `blinds`, etc.) with directional origin from any screen edge or from cursor coordinates.
+   - Integration target in Clavis: `Modules/Wallpaper/WallpaperTransitionSurface.qml` + `assets/shaders/wallpaper/`.
+2. **Beat-Reactive Effects on `mpvpaper` Video Wallpapers** — `.config/quickshell/modules/musicfx/VideoFx.qml` + `.config/quickshell/shaders/mpv-fx.glsl` + `.config/quickshell/modules/musicfx/VideoGlow.qml`
+   - Sends `video-zoom`, `video-pan`, and `glsl-shader-opts` over `mpv`'s IPC socket so live MP4 wallpapers also zoom, shake, glitch, and RGB-split on the beat.
+   - Integration target in Clavis: `Services/MpvpaperWallpaperService.qml` (Phase 4).
+3. **Hidden Gem: 3D Ray-Marched Spectrogram Terrain** — `.config/quickshell/shaders/terrain.frag`
+   - Already written and compiled (not even wired into upstream's UI yet): treats a ring-buffer spectrogram history texture as a height map and ray-marches a perspective 3D synthwave mountain terrain per pixel. Ideal candidate for **visualizer style #10** (`terrain`).
+4. **Desktop Karaoke Lyrics + Tap-to-Sync Editor** — `.config/quickshell/modules/desk/LyricsWidget.qml` (1,095 lines) + `.config/quickshell/modules/bar/popouts/LyricsEditor.qml` + `.config/quickshell/scripts/lyrics-edit.py`
+   - Word-by-word synced karaoke glow sweep on the desktop, plus a tap-along editor (`Space` timestamps each word/line into local `.lrc` files).
+5. **Zero-Latency UI Sound Effects (SFX) with 6 CC0 Packs** — `.config/quickshell/services/Sfx.qml` + `.config/quickshell/sounds/library/`
+   - 6 preloaded Kenney CC0 sound packs (`Glass`, `Clicky`, `Digital`, `Sci-fi`, `Casino`, `Paper`) via `QtMultimedia` for hover/click/toggle/notification feedback, with automatic mute when music is playing (`sfxMuteMusic`).
+6. **Shader-Based Dynamic App Icon Recoloring** — `.config/quickshell/components/AppIcon.qml` + `.config/quickshell/shaders/appicon-stats.frag` + `.config/quickshell/shaders/appicon.frag`
+   - Two-pass shader that detects each app icon's dominant hue and harmonizes it toward the current wallpaper accent so Dock/Launcher icons look unified without changing icon packs.
+7. **Lockscreen Shaders** — `.config/quickshell/shaders/petals.frag` + `.config/quickshell/shaders/wave.frag`
+   - Parallax falling sakura petals with pseudo-3D tumble (`petals.frag`) and an animated wave password line (`wave.frag`). Directly portable into Clavis `Modules/Lock/` (also used by `extras/sddm/rice`).
+8. **Automatic XCursor Accent Recoloring + Instant Refresh Trick** — `.config/quickshell/scripts/cursor-recolor.py` + `.config/quickshell/modules/cursorfx/CursorKick.qml`
+   - Generates tinted XCursor themes matching the wallpaper accent and flashes an invisible 1-frame `WlrLayer.Overlay` (`CursorKick.qml`) so the window underneath reloads the cursor shape immediately without moving the mouse.
+9. **Top-Bar Mini Waveform Visualizer** — `.config/quickshell/modules/bar/Visualizer.qml` (80 lines)
+   - Compact 12-bar symmetric spectrum that folds away when idle; left-click play/pause, right-click open FX controls, wheel adjusts intensity. Ideal optional component for Clavis `Modules/Bar/`.
+10. **Standalone CLI Utilities (For `rf-dotfiles`)**
+    - `.local/bin/pixfetch`: `fastfetch` with random crisp pixel-art logo via Kitty graphics protocol (and truecolor half-block fallback in other terminals).
+    - `.local/bin/reddit-prep`: 19-line `ffmpeg` script to re-encode desktop recordings to crisp 1080p 60fps CFR H.264.
+
+### 7.2 Visually Notable References (Coupled to Hyprland APIs)
+
+- `.config/quickshell/modules/cursorfx/CursorFx.qml` (469 lines) — Particle trail + radial audio visualizer ring following the pointer globally (requires compositor global cursor coordinates; Hyprland-coupled).
+- `.config/quickshell/modules/overview/Overview.qml` (613 lines) — `Super+Tab` 3D spinning window ring overview (tightly coupled to Hyprland window/layout IPC; Niri already has native overview).
+- `.config/quickshell/modules/desk/DeskEditor.qml` (490 lines) — Visual drag/resize desktop widget editor with magnetic snap guides (useful UX reference alongside Clavis's `Modules/DesktopCards/`).
 
 ---
 
