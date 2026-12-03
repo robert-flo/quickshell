@@ -22,6 +22,16 @@ function desktopId(value) {
     return id.endsWith(".desktop") ? id.slice(0, -8) : id;
 }
 
+// Chromium-based browsers append the profile to the Wayland app id
+// (`chrome-www.netflix.com__browse-Default`) and desktop files may declare
+// the same class with another profile or browser prefix. Comparing the
+// normalized form keeps webapps matched across profiles and browsers.
+function normalizedAppClass(value) {
+    return String(value || "").trim().toLowerCase()
+        .replace(/^(chrome|chromium|msedge|microsoft-edge|brave|vivaldi|opera|helium)-/, "")
+        .replace(/-(default|profile[ _-]?\d+)$/, "");
+}
+
 function validDesktopId(value) {
     return typeof value === "string" && value.trim() === value && value.length > 0
             && desktopId(value).length > 0 && value.length <= 512 && !/[\u0000-\u001f/\\]/.test(value);
@@ -109,13 +119,18 @@ function applicationForWindow(window, applications) {
     if (!identity || identity === "unknown") return null;
     const exact = applications.find(application => desktopId(application.id) === identity);
     if (exact) return exact;
+    const windowClass = normalizedAppClass(window.appId);
     const byClass = applications.filter(application => String(application.startupClass || "") === window.appId);
     if (byClass.length === 1) return byClass[0];
+    const byNormalizedClass = windowClass === "" ? [] : applications.filter(application =>
+            normalizedAppClass(application.startupClass) === windowClass);
+    if (byNormalizedClass.length === 1) return byNormalizedClass[0];
     // Some XWayland applications differ only in case. Ambiguous names must
     // remain separate instead of being attached to an arbitrary installed app.
     const folded = identity.toLowerCase();
     const fallback = applications.filter(application => desktopId(application.id).toLowerCase() === folded
-            || String(application.startupClass || "").toLowerCase() === folded);
+            || String(application.startupClass || "").toLowerCase() === folded
+            || (windowClass !== "" && normalizedAppClass(application.startupClass) === windowClass));
     return fallback.length === 1 ? fallback[0] : null;
 }
 
