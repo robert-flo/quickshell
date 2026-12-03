@@ -281,6 +281,39 @@ TestCase {
                                                }, collision).id, "org.example.Editor");
     }
 
+    function test_normalizedBrowserProfileIdentity() {
+        const webapps = [
+                  {
+                      id: "Netflix",
+                      name: "Netflix",
+                      startupClass: "chrome-www.netflix.com__browse"
+                  },
+                  {
+                      id: "HBO",
+                      name: "HBO",
+                      startupClass: "chrome-play.hbomax.com__-Profile_1"
+                  }
+              ];
+        compare(DockModel.applicationForWindow({
+                                                   appId: "chrome-www.netflix.com__browse-Default"
+                                               }, webapps).id, "Netflix");
+        compare(DockModel.applicationForWindow({
+                                                   appId: "chrome-play.hbomax.com__-Default"
+                                               }, webapps).id, "HBO");
+        // The browser prefix is irrelevant: the URL identity is what matters.
+        compare(DockModel.applicationForWindow({
+                                                   appId: "msedge-www.netflix.com__browse-Default"
+                                               }, webapps).id, "Netflix");
+        // Two entries normalizing to the same class stay unmatched instead of
+        // attaching the window to an arbitrary webapp.
+        compare(DockModel.applicationForWindow({
+                                                   appId: "chrome-www.netflix.com__browse-Default"
+                                               }, webapps.concat([{
+                                                                        id: "Other",
+                                                                        startupClass: "chrome-www.netflix.com__browse-Profile_2"
+                                                                    }])), null);
+    }
+
     function test_groupingKeepsUnknownWindowsAndMruSeparate() {
         const windows = [
                   {
