@@ -9967,68 +9967,149 @@ Right click: Control Center</source>
 <context>
     <name>ShortcutMap</name>
     <message>
-        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="46"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="51"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="101"/>
         <source>Shell</source>
         <translation>Shell 功能</translation>
     </message>
     <message>
-        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="46"/>
-        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="74"/>
-        <source>Applications and custom actions</source>
-        <translation>应用与自定义动作</translation>
-    </message>
-    <message>
-        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="49"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="81"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="103"/>
         <source>Workspaces</source>
         <translation>工作区</translation>
     </message>
     <message>
-        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="51"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="57"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="83"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="104"/>
         <source>Screenshots and recording</source>
         <translation>截图与录制</translation>
     </message>
     <message>
-        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="53"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="59"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="95"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="97"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="102"/>
+        <source>Window size</source>
+        <translation>窗口大小</translation>
+    </message>
+    <message>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="61"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="63"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="69"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="98"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="101"/>
+        <source>Window management</source>
+        <translation>窗口管理</translation>
+    </message>
+    <message>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="65"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="67"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="102"/>
+        <source>Desktop toggles</source>
+        <translation>桌面切换</translation>
+    </message>
+    <message>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="85"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="105"/>
         <source>Session</source>
         <translation>会话</translation>
     </message>
     <message>
-        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="55"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="87"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="104"/>
         <source>Displays</source>
         <translation>显示器</translation>
     </message>
     <message>
-        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="57"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="71"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="89"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="105"/>
         <source>System</source>
         <translation>系统</translation>
     </message>
     <message>
-        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="58"/>
-        <source>Windows</source>
-        <translation>窗口</translation>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="45"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="104"/>
+        <source>Mouse</source>
+        <translation>鼠标</translation>
     </message>
     <message>
-        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="87"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="47"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="101"/>
+        <source>Function keys</source>
+        <translation>功能键</translation>
+    </message>
+    <message>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="53"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="104"/>
+        <source>Media and hardware</source>
+        <translation>媒体与硬件</translation>
+    </message>
+    <message>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="55"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="104"/>
+        <source>Wallpaper</source>
+        <translation>壁纸</translation>
+    </message>
+    <message>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="72"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="101"/>
+        <source>Applications</source>
+        <translation>应用</translation>
+    </message>
+    <message>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="75"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="103"/>
+        <source>Workspace focus</source>
+        <translation>工作区焦点</translation>
+    </message>
+    <message>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="77"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="103"/>
+        <source>Move to workspace</source>
+        <translation>移动到工作区</translation>
+    </message>
+    <message>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="79"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="103"/>
+        <source>Move workspace</source>
+        <translation>移动工作区</translation>
+    </message>
+    <message>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="91"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="102"/>
+        <source>Window focus</source>
+        <translation>窗口焦点</translation>
+    </message>
+    <message>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="93"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="102"/>
+        <source>Window movement</source>
+        <translation>窗口移动</translation>
+    </message>
+    <message>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="136"/>
         <source>%1: %2</source>
         <translation>%1：%2</translation>
     </message>
     <message>
-        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="91"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="140"/>
         <source>Run %1</source>
         <translation>运行 %1</translation>
     </message>
     <message>
-        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="148"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="205"/>
         <source>Shortcut map</source>
         <translation>快捷键配置图</translation>
     </message>
     <message>
-        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="159"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="216"/>
         <source>Close</source>
         <translation>关闭</translation>
     </message>
     <message>
-        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="171"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="228"/>
         <source>No shortcuts assigned</source>
         <translation>尚未配置快捷键</translation>
     </message>
