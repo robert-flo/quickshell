@@ -214,6 +214,15 @@ PanelWindow {
         return columns;
     }
         readonly property int columnWidth: Math.max(0, Math.min(560, width))
+        function stepColumn(direction) {
+            if (count <= 0)
+                return;
+            const current = Math.max(0, indexAt(Math.min(contentX + columnWidth / 2, Math.max(0,
+                                                                                             contentWidth - 1)),
+                                                height / 2));
+            const target = Math.max(0, Math.min(count - 1, current + direction));
+            positionViewAtIndex(target, ListView.Beginning);
+        }
         model: sectionColumns
         spacing: 40
         ScrollBar.horizontal: StyledScrollBar {
@@ -221,8 +230,8 @@ PanelWindow {
     }
         focus: true
         Keys.onEscapePressed: root.dismissed()
-        Keys.onRightPressed: contentX = Math.min(Math.max(0, contentWidth - width), contentX + width)
-        Keys.onLeftPressed: contentX = Math.max(0, contentX - width)
+        Keys.onRightPressed: pages.stepColumn(1)
+        Keys.onLeftPressed: pages.stepColumn(-1)
         WheelScrollController {
         flickable: pages
         orientation: Qt.Horizontal
