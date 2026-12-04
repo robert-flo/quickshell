@@ -9955,68 +9955,149 @@ Right click: Control Center</translation>
 <context>
     <name>ShortcutMap</name>
     <message>
-        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="46"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="51"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="101"/>
         <source>Shell</source>
         <translation>Shell</translation>
     </message>
     <message>
-        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="46"/>
-        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="74"/>
-        <source>Applications and custom actions</source>
-        <translation>Applications and custom actions</translation>
-    </message>
-    <message>
-        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="49"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="81"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="103"/>
         <source>Workspaces</source>
         <translation>Workspaces</translation>
     </message>
     <message>
-        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="51"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="57"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="83"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="104"/>
         <source>Screenshots and recording</source>
         <translation>Screenshots and recording</translation>
     </message>
     <message>
-        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="53"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="59"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="95"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="97"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="102"/>
+        <source>Window size</source>
+        <translation>Window size</translation>
+    </message>
+    <message>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="61"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="63"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="69"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="98"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="101"/>
+        <source>Window management</source>
+        <translation>Window management</translation>
+    </message>
+    <message>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="65"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="67"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="102"/>
+        <source>Desktop toggles</source>
+        <translation>Desktop toggles</translation>
+    </message>
+    <message>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="85"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="105"/>
         <source>Session</source>
         <translation>Session</translation>
     </message>
     <message>
-        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="55"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="87"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="104"/>
         <source>Displays</source>
         <translation>Displays</translation>
     </message>
     <message>
-        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="57"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="71"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="89"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="105"/>
         <source>System</source>
         <translation>System</translation>
     </message>
     <message>
-        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="58"/>
-        <source>Windows</source>
-        <translation>Windows</translation>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="45"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="104"/>
+        <source>Mouse</source>
+        <translation>Mouse</translation>
     </message>
     <message>
-        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="87"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="47"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="101"/>
+        <source>Function keys</source>
+        <translation>Function keys</translation>
+    </message>
+    <message>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="53"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="104"/>
+        <source>Media and hardware</source>
+        <translation>Media and hardware</translation>
+    </message>
+    <message>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="55"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="104"/>
+        <source>Wallpaper</source>
+        <translation>Wallpaper</translation>
+    </message>
+    <message>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="72"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="101"/>
+        <source>Applications</source>
+        <translation>Applications</translation>
+    </message>
+    <message>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="75"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="103"/>
+        <source>Workspace focus</source>
+        <translation>Workspace focus</translation>
+    </message>
+    <message>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="77"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="103"/>
+        <source>Move to workspace</source>
+        <translation>Move to workspace</translation>
+    </message>
+    <message>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="79"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="103"/>
+        <source>Move workspace</source>
+        <translation>Move workspace</translation>
+    </message>
+    <message>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="91"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="102"/>
+        <source>Window focus</source>
+        <translation>Window focus</translation>
+    </message>
+    <message>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="93"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="102"/>
+        <source>Window movement</source>
+        <translation>Window movement</translation>
+    </message>
+    <message>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="136"/>
         <source>%1: %2</source>
         <translation>%1: %2</translation>
     </message>
     <message>
-        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="91"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="140"/>
         <source>Run %1</source>
         <translation>Run %1</translation>
     </message>
     <message>
-        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="148"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="205"/>
         <source>Shortcut map</source>
         <translation>Shortcut map</translation>
     </message>
     <message>
-        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="159"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="216"/>
         <source>Close</source>
         <translation>Close</translation>
     </message>
     <message>
-        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="171"/>
+        <location filename="../Modules/ControlCenter/ShortcutMap.qml" line="228"/>
         <source>No shortcuts assigned</source>
         <translation>No shortcuts assigned</translation>
     </message>
